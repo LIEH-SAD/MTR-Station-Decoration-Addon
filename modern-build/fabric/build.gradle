@@ -1,0 +1,26 @@
+import org.apache.tools.ant.filters.ReplaceTokens
+
+plugins { id 'fabric-loom' version '1.10-SNAPSHOT' }
+
+sourceSets.main.java.srcDir(rootProject.file('../fabric/src/main/java'))
+repositories { maven { url = 'https://maven.terraformersmc.com/' } }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1'
+    modImplementation('com.terraformersmc:modmenu:11.0.5') { exclude group: 'net.fabricmc', module: 'fabric-loader' }
+    modImplementation files(mtrJar)
+}
+
+loom {
+    mixin { setDefaultRefmapName('msd.refmap.json') }
+}
+
+tasks.named('processResources') {
+    from(rootProject.file('../fabric/src/main/fabric.mod.template.json')) {
+        rename { 'fabric.mod.json' }
+        filter(ReplaceTokens, tokens: [version: project.version.toString(), minecraft: mcVersion])
+    }
+}

@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "msd"
+version = "${version}"
+displayName = "MTR Station Decoration Addon"
+authors = "AIDA64S,Santorsia,Zbx1425"
+description = "A Station Decoration Addon for the Minecraft Transit Railway Mod"
+logoFile = "icon.png"
+
+[[mixins]]
+config = "msd.mixins.json"
+
+[[dependencies.msd]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.268,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.msd]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.msd]]
+modId = "mtr"
+type = "required"
+versionRange = "[4.0.6,4.1)"
+ordering = "AFTER"
+side = "BOTH"

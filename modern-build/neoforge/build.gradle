@@ -1,0 +1,22 @@
+plugins { id 'net.neoforged.moddev' version '2.0.149' }
+
+sourceSets.main.java {
+    srcDir rootProject.file('../fabric/src/main/java')
+    exclude 'top/mcmtr/init/MSD.java', 'top/mcmtr/init/MSDClient.java', 'top/mcmtr/init/ModMenuConfig.java'
+}
+
+dependencies {
+    compileOnly files(mtrJar)
+    runtimeOnly files(mtrJar)
+}
+
+neoForge {
+    version = '21.1.268'
+    runs { client { client() } }
+    mods { msd { sourceSet sourceSets.main } }
+}
+
+tasks.named('processResources') {
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version, minecraft: mcVersion) }
+    filesMatching('msd.mixins.json') { filter { line -> line.contains('"refmap"') ? null : line } }
+}

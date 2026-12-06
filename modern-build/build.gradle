@@ -1,0 +1,23 @@
+subprojects {
+    apply plugin: 'java'
+    group = 'top.mcmtr'
+    version = '1.4.5'
+    ext.mcVersion = '1.21.1'
+    ext.mtrDir = rootProject.file(providers.gradleProperty('mtrReleaseDir').getOrElse('../../Minecraft-Transit-Railway-4.0.6/build/release'))
+    ext.mtrJar = file("${mtrDir}/MTR-${name}-4.0.6+${mcVersion}.jar")
+    base.archivesName = "MSD-${name}-${mcVersion}-4.0.6"
+    repositories { mavenCentral() }
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+    dependencies { compileOnly 'com.google.code.findbugs:jsr305:3.0.2' }
+    sourceSets.main.resources.srcDir(rootProject.file('../fabric/src/main/resources'))
+    tasks.named('processResources') {
+        exclude 'msd.accesswidener', 'fabric.mod.json'
+        filteringCharset = 'UTF-8'
+    }
+    tasks.named('compileJava') {
+        options.encoding = 'UTF-8'
+        doFirst {
+            if (!mtrJar.isFile()) throw new GradleException("Missing MTR dependency: ${mtrJar} (set -PmtrReleaseDir)")
+        }
+    }
+}
